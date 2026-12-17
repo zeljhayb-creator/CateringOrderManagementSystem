@@ -26,6 +26,9 @@ namespace CateringSystem.WinForms
             ICateringRepository repository = new CateringRepository();
             cateringService = new CateringService(repository);
 
+            // DASHBOARD BUTTON
+            btnDashboard.Click += btnDashboard_Click;
+
             // STATUS FILTER
             cboFilterStatus.Items.Clear();
             cboFilterStatus.Items.AddRange(new string[]
@@ -59,6 +62,13 @@ namespace CateringSystem.WinForms
             cboFilterEventType.SelectedIndexChanged += FilterOrders;
 
             btnResetFilter.Click += btnResetFilter_Click;
+        }
+
+        // OPEN DASHBOARD
+        private void btnDashboard_Click(object sender, EventArgs e)
+        {
+            frmAdminDashboard dashboard = new frmAdminDashboard();
+            dashboard.ShowDialog();
         }
 
         // VIEW ALL ORDERS

@@ -41,6 +41,7 @@
             lblEventType = new Label();
             cboFilterEventType = new ComboBox();
             btnResetFilter = new Button();
+            btnDashboard = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvOrders).BeginInit();
             SuspendLayout();
             // 
@@ -80,7 +81,7 @@
             // 
             // btnAcceptOrder
             // 
-            btnAcceptOrder.Location = new Point(184, 474);
+            btnAcceptOrder.Location = new Point(335, 474);
             btnAcceptOrder.Name = "btnAcceptOrder";
             btnAcceptOrder.Size = new Size(130, 40);
             btnAcceptOrder.TabIndex = 3;
@@ -100,7 +101,7 @@
             // 
             // btnDeclineOrder
             // 
-            btnDeclineOrder.Location = new Point(333, 474);
+            btnDeclineOrder.Location = new Point(482, 474);
             btnDeclineOrder.Name = "btnDeclineOrder";
             btnDeclineOrder.Size = new Size(130, 40);
             btnDeclineOrder.TabIndex = 5;
@@ -169,11 +170,24 @@
             btnResetFilter.Text = "Reset Filter";
             btnResetFilter.UseVisualStyleBackColor = true;
             // 
+            // btnDashboard
+            // 
+            btnDashboard.BackColor = SystemColors.Control;
+            btnDashboard.Font = new Font("Segoe UI", 9F);
+            btnDashboard.ForeColor = SystemColors.ControlText;
+            btnDashboard.Location = new Point(185, 474);
+            btnDashboard.Name = "btnDashboard";
+            btnDashboard.Size = new Size(130, 40);
+            btnDashboard.TabIndex = 13;
+            btnDashboard.Text = "Dashboard";
+            btnDashboard.UseVisualStyleBackColor = false;
+            // 
             // frmAdminPanel
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(984, 561);
+            Controls.Add(btnDashboard);
             Controls.Add(btnResetFilter);
             Controls.Add(cboFilterEventType);
             Controls.Add(lblEventType);
@@ -210,5 +224,6 @@
         private Label lblEventType;
         private ComboBox cboFilterEventType;
         private Button btnResetFilter;
+        private Button btnDashboard;
     }
 }
