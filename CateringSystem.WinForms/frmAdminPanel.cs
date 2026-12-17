@@ -1,4 +1,5 @@
-﻿using System;
+﻿
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -7,32 +8,106 @@ using System.Text;
 using System.Windows.Forms;
 using CateringBusinessLogic;
 using CateringDataLogic;
+using System.Linq;
 
 namespace CateringSystem.WinForms
 {
     public partial class frmAdminPanel : Form
     {
         private readonly CateringService cateringService;
+
+        // Stores all customer orders
+        private List<CateringOrder> allOrders = new List<CateringOrder>();
+
         public frmAdminPanel()
         {
             InitializeComponent();
 
             ICateringRepository repository = new CateringRepository();
             cateringService = new CateringService(repository);
+
+            // STATUS FILTER
+            cboFilterStatus.Items.Clear();
+            cboFilterStatus.Items.AddRange(new string[]
+            {
+                "All",
+                "Pending",
+                "Accepted",
+                "Declined"
+            });
+
+            cboFilterStatus.DropDownStyle = ComboBoxStyle.DropDownList;
+            cboFilterStatus.SelectedIndex = 0;
+
+            // EVENT TYPE FILTER
+            cboFilterEventType.Items.Clear();
+            cboFilterEventType.Items.AddRange(new string[]
+            {
+                "All",
+                "Birthday",
+                "Wedding",
+                "Corporate Event",
+                "Other"
+            });
+
+            cboFilterEventType.DropDownStyle = ComboBoxStyle.DropDownList;
+            cboFilterEventType.SelectedIndex = 0;
+
+            // FILTER EVENTS
+            txtSearchCustomer.TextChanged += FilterOrders;
+            cboFilterStatus.SelectedIndexChanged += FilterOrders;
+            cboFilterEventType.SelectedIndexChanged += FilterOrders;
+
+            btnResetFilter.Click += btnResetFilter_Click;
         }
+
+        // VIEW ALL ORDERS
         private void btnViewOrders_Click(object sender, EventArgs e)
         {
-            List<CateringOrder> orders = cateringService.GetOrders();
+            allOrders = cateringService.GetOrders();
 
             dgvOrders.DataSource = null;
-            dgvOrders.DataSource = orders;
+            dgvOrders.DataSource = allOrders;
 
-            if (orders.Count == 0)
+            if (allOrders.Count == 0)
             {
                 MessageBox.Show("No customer orders found.");
             }
         }
 
+        // FILTER ORDERS
+        private void FilterOrders(object sender, EventArgs e)
+        {
+            string search = txtSearchCustomer.Text.Trim();
+            string status = cboFilterStatus.Text;
+            string eventType = cboFilterEventType.Text;
+
+            var filteredOrders = allOrders.Where(order =>
+                (string.IsNullOrWhiteSpace(search) ||
+                 (order.CustomerName ?? "").IndexOf(
+                     search, StringComparison.OrdinalIgnoreCase) >= 0) &&
+
+                (status == "All" || order.OrderStatus == status) &&
+
+                (eventType == "All" || order.EventType == eventType)
+            ).ToList();
+
+            dgvOrders.DataSource = null;
+            dgvOrders.DataSource = filteredOrders;
+        }
+
+        // RESET FILTER
+        private void btnResetFilter_Click(object sender, EventArgs e)
+        {
+            txtSearchCustomer.Clear();
+            cboFilterStatus.SelectedIndex = 0;
+            cboFilterEventType.SelectedIndex = 0;
+
+            dgvOrders.DataSource = null;
+            dgvOrders.DataSource = allOrders;
+        }
+
+        // ACCEPT ORDER
         private void btnAcceptOrder_Click(object sender, EventArgs e)
         {
             if (dgvOrders.SelectedRows.Count == 0)
@@ -58,6 +133,8 @@ namespace CateringSystem.WinForms
                 MessageBox.Show("Unable to accept this order.");
             }
         }
+
+        // DECLINE ORDER
         private void btnDeclineOrder_Click(object sender, EventArgs e)
         {
             if (dgvOrders.SelectedRows.Count == 0)
@@ -84,6 +161,7 @@ namespace CateringSystem.WinForms
             }
         }
 
+        // EXIT
         private void btnExit_Click(object sender, EventArgs e)
         {
             this.Close();
