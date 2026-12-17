@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿
+using System.Collections.Generic;
 using CateringDataLogic;
 
 namespace CateringBusinessLogic
@@ -15,13 +16,19 @@ namespace CateringBusinessLogic
         public void SubmitOrder(CateringOrder order)
         {
             order.OrderStatus = "Pending";
-
             repository.SaveOrder(order);
         }
 
         public List<CateringOrder> GetOrders()
         {
             return repository.GetOrders();
+        }
+
+        public CateringOrder? GetOrderById(int orderId)
+        {
+            List<CateringOrder> orders = repository.GetOrders();
+
+            return orders.Find(o => o.OrderId == orderId);
         }
 
         public bool AcceptOrder(int orderId)
@@ -31,12 +38,9 @@ namespace CateringBusinessLogic
             CateringOrder? order = orders.Find(o => o.OrderId == orderId);
 
             if (order == null)
-            {
                 return false;
-            }
 
             order.OrderStatus = "Accepted";
-
             repository.UpdateOrder(order);
 
             return true;
@@ -49,12 +53,9 @@ namespace CateringBusinessLogic
             CateringOrder? order = orders.Find(o => o.OrderId == orderId);
 
             if (order == null)
-            {
                 return false;
-            }
 
             order.OrderStatus = "Declined";
-
             repository.UpdateOrder(order);
 
             return true;

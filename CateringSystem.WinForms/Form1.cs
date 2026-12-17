@@ -31,5 +31,11 @@ namespace CateringSystem.WinForms
                 form.ShowDialog(this);
             }
         }
+
+        private void btnTrackOrder_Click(object sender, EventArgs e)
+        {
+            frmTrackOrder trackOrder = new frmTrackOrder();
+            trackOrder.ShowDialog();
+        }
     }
 }

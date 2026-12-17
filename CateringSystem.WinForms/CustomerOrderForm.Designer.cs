@@ -45,8 +45,19 @@
             btnCancel = new Button();
             pnlHeader = new Panel();
             lblHeaderSubtitle = new Label();
-            pnlOrderContainer = new Panel();
             label1 = new Label();
+            pnlOrderContainer = new Panel();
+            lblAdditionalInstructions = new Label();
+            txtAdditionalInstructions = new TextBox();
+            txtEventLocation = new TextBox();
+            lblEventLocation = new Label();
+            txtEmailAddress = new TextBox();
+            lblEmailAddress = new Label();
+            txtContactNumber = new TextBox();
+            lblContactNumber = new Label();
+            PersonDetails = new Label();
+            label2 = new Label();
+            label3 = new Label();
             ((System.ComponentModel.ISupportInitialize)nudNumberOfGuests).BeginInit();
             ((System.ComponentModel.ISupportInitialize)nudQuantity).BeginInit();
             pnlHeader.SuspendLayout();
@@ -68,9 +79,10 @@
             // lblCustomerName
             // 
             lblCustomerName.AutoSize = true;
+            lblCustomerName.BackColor = Color.White;
             lblCustomerName.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblCustomerName.ForeColor = Color.FromArgb(105, 16, 35);
-            lblCustomerName.Location = new Point(35, 35);
+            lblCustomerName.Location = new Point(16, 82);
             lblCustomerName.Name = "lblCustomerName";
             lblCustomerName.Size = new Size(137, 21);
             lblCustomerName.TabIndex = 1;
@@ -84,9 +96,9 @@
             txtCustomerName.BorderStyle = BorderStyle.FixedSingle;
             txtCustomerName.Font = new Font("Segoe UI", 12F);
             txtCustomerName.ForeColor = Color.FromArgb(45, 45, 45);
-            txtCustomerName.Location = new Point(225, 35);
+            txtCustomerName.Location = new Point(177, 80);
             txtCustomerName.Name = "txtCustomerName";
-            txtCustomerName.Size = new Size(650, 29);
+            txtCustomerName.Size = new Size(250, 29);
             txtCustomerName.TabIndex = 2;
             // 
             // lblEventType
@@ -95,7 +107,7 @@
             lblEventType.BackColor = Color.Transparent;
             lblEventType.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
             lblEventType.ForeColor = Color.FromArgb(105, 16, 35);
-            lblEventType.Location = new Point(35, 95);
+            lblEventType.Location = new Point(55, 292);
             lblEventType.Name = "lblEventType";
             lblEventType.Size = new Size(97, 21);
             lblEventType.TabIndex = 3;
@@ -109,9 +121,9 @@
             cboEventType.Font = new Font("Segoe UI", 12F);
             cboEventType.ForeColor = Color.FromArgb(45, 45, 45);
             cboEventType.FormattingEnabled = true;
-            cboEventType.Location = new Point(225, 95);
+            cboEventType.Location = new Point(177, 284);
             cboEventType.Name = "cboEventType";
-            cboEventType.Size = new Size(300, 29);
+            cboEventType.Size = new Size(250, 29);
             cboEventType.TabIndex = 4;
             // 
             // lblEventDate
@@ -120,7 +132,7 @@
             lblEventDate.BackColor = Color.Transparent;
             lblEventDate.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
             lblEventDate.ForeColor = Color.FromArgb(105, 16, 35);
-            lblEventDate.Location = new Point(35, 155);
+            lblEventDate.Location = new Point(63, 324);
             lblEventDate.Name = "lblEventDate";
             lblEventDate.Size = new Size(89, 20);
             lblEventDate.TabIndex = 5;
@@ -131,9 +143,9 @@
             // 
             dtpEventDate.Font = new Font("Segoe UI", 10F);
             dtpEventDate.Format = DateTimePickerFormat.Short;
-            dtpEventDate.Location = new Point(225, 155);
+            dtpEventDate.Location = new Point(177, 319);
             dtpEventDate.Name = "dtpEventDate";
-            dtpEventDate.Size = new Size(200, 25);
+            dtpEventDate.Size = new Size(250, 25);
             dtpEventDate.TabIndex = 6;
             // 
             // lblNumberOfGuests
@@ -142,22 +154,23 @@
             lblNumberOfGuests.BackColor = Color.Transparent;
             lblNumberOfGuests.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
             lblNumberOfGuests.ForeColor = Color.FromArgb(105, 16, 35);
-            lblNumberOfGuests.Location = new Point(35, 215);
+            lblNumberOfGuests.Location = new Point(458, 160);
             lblNumberOfGuests.Name = "lblNumberOfGuests";
             lblNumberOfGuests.Size = new Size(142, 20);
             lblNumberOfGuests.TabIndex = 7;
             lblNumberOfGuests.Text = "Number of Guests:";
             lblNumberOfGuests.TextAlign = ContentAlignment.MiddleLeft;
+            lblNumberOfGuests.Click += lblNumberOfGuests_Click;
             // 
             // nudNumberOfGuests
             // 
             nudNumberOfGuests.Font = new Font("Segoe UI", 11F);
             nudNumberOfGuests.ForeColor = Color.FromArgb(45, 45, 45);
-            nudNumberOfGuests.Location = new Point(225, 215);
+            nudNumberOfGuests.Location = new Point(625, 153);
             nudNumberOfGuests.Maximum = new decimal(new int[] { 1000, 0, 0, 0 });
             nudNumberOfGuests.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
             nudNumberOfGuests.Name = "nudNumberOfGuests";
-            nudNumberOfGuests.Size = new Size(120, 27);
+            nudNumberOfGuests.Size = new Size(250, 27);
             nudNumberOfGuests.TabIndex = 8;
             nudNumberOfGuests.Value = new decimal(new int[] { 1, 0, 0, 0 });
             // 
@@ -167,7 +180,7 @@
             lblFoodOrder.BackColor = Color.Transparent;
             lblFoodOrder.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
             lblFoodOrder.ForeColor = Color.FromArgb(105, 16, 35);
-            lblFoodOrder.Location = new Point(35, 275);
+            lblFoodOrder.Location = new Point(507, 194);
             lblFoodOrder.Name = "lblFoodOrder";
             lblFoodOrder.Size = new Size(93, 20);
             lblFoodOrder.TabIndex = 9;
@@ -180,9 +193,9 @@
             cboFoodOrder.Font = new Font("Segoe UI", 11F);
             cboFoodOrder.ForeColor = Color.FromArgb(45, 45, 45);
             cboFoodOrder.FormattingEnabled = true;
-            cboFoodOrder.Location = new Point(225, 275);
+            cboFoodOrder.Location = new Point(625, 186);
             cboFoodOrder.Name = "cboFoodOrder";
-            cboFoodOrder.Size = new Size(300, 28);
+            cboFoodOrder.Size = new Size(250, 28);
             cboFoodOrder.TabIndex = 10;
             // 
             // lblQuantity
@@ -191,7 +204,7 @@
             lblQuantity.BackColor = Color.Transparent;
             lblQuantity.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
             lblQuantity.ForeColor = Color.FromArgb(105, 16, 35);
-            lblQuantity.Location = new Point(35, 335);
+            lblQuantity.Location = new Point(526, 227);
             lblQuantity.Name = "lblQuantity";
             lblQuantity.Size = new Size(74, 20);
             lblQuantity.TabIndex = 11;
@@ -202,11 +215,11 @@
             // 
             nudQuantity.Font = new Font("Segoe UI", 11F);
             nudQuantity.ForeColor = Color.FromArgb(45, 45, 45);
-            nudQuantity.Location = new Point(225, 335);
+            nudQuantity.Location = new Point(625, 220);
             nudQuantity.Maximum = new decimal(new int[] { 1000, 0, 0, 0 });
             nudQuantity.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
             nudQuantity.Name = "nudQuantity";
-            nudQuantity.Size = new Size(120, 27);
+            nudQuantity.Size = new Size(250, 27);
             nudQuantity.TabIndex = 12;
             nudQuantity.Value = new decimal(new int[] { 1, 0, 0, 0 });
             // 
@@ -265,10 +278,30 @@
             lblHeaderSubtitle.TabIndex = 1;
             lblHeaderSubtitle.Text = "Let us make your event special!";
             // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Location = new Point(35, 35);
+            label1.Name = "label1";
+            label1.Size = new Size(488, 45);
+            label1.TabIndex = 2;
+            label1.Text = "____________________________________";
+            // 
             // pnlOrderContainer
             // 
             pnlOrderContainer.BackColor = Color.White;
             pnlOrderContainer.BorderStyle = BorderStyle.FixedSingle;
+            pnlOrderContainer.Controls.Add(label3);
+            pnlOrderContainer.Controls.Add(label2);
+            pnlOrderContainer.Controls.Add(PersonDetails);
+            pnlOrderContainer.Controls.Add(lblAdditionalInstructions);
+            pnlOrderContainer.Controls.Add(txtAdditionalInstructions);
+            pnlOrderContainer.Controls.Add(txtEventLocation);
+            pnlOrderContainer.Controls.Add(lblEventLocation);
+            pnlOrderContainer.Controls.Add(txtEmailAddress);
+            pnlOrderContainer.Controls.Add(lblEmailAddress);
+            pnlOrderContainer.Controls.Add(txtContactNumber);
+            pnlOrderContainer.Controls.Add(lblContactNumber);
             pnlOrderContainer.Controls.Add(txtCustomerName);
             pnlOrderContainer.Controls.Add(lblCustomerName);
             pnlOrderContainer.Controls.Add(btnCancel);
@@ -288,14 +321,119 @@
             pnlOrderContainer.Size = new Size(910, 450);
             pnlOrderContainer.TabIndex = 16;
             // 
-            // label1
+            // lblAdditionalInstructions
             // 
-            label1.AutoSize = true;
-            label1.Location = new Point(35, 35);
-            label1.Name = "label1";
-            label1.Size = new Size(488, 45);
-            label1.TabIndex = 2;
-            label1.Text = "____________________________________";
+            lblAdditionalInstructions.AutoSize = true;
+            lblAdditionalInstructions.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            lblAdditionalInstructions.ForeColor = Color.FromArgb(105, 16, 35);
+            lblAdditionalInstructions.Location = new Point(657, 260);
+            lblAdditionalInstructions.Name = "lblAdditionalInstructions";
+            lblAdditionalInstructions.Size = new Size(185, 21);
+            lblAdditionalInstructions.TabIndex = 22;
+            lblAdditionalInstructions.Text = "AdditionalInstructions:";
+            // 
+            // txtAdditionalInstructions
+            // 
+            txtAdditionalInstructions.Font = new Font("Segoe UI", 12F);
+            txtAdditionalInstructions.ForeColor = Color.FromArgb(45, 45, 45);
+            txtAdditionalInstructions.Location = new Point(626, 284);
+            txtAdditionalInstructions.Name = "txtAdditionalInstructions";
+            txtAdditionalInstructions.Size = new Size(250, 29);
+            txtAdditionalInstructions.TabIndex = 21;
+            // 
+            // txtEventLocation
+            // 
+            txtEventLocation.Font = new Font("Segoe UI", 12F);
+            txtEventLocation.ForeColor = Color.FromArgb(45, 45, 45);
+            txtEventLocation.Location = new Point(177, 350);
+            txtEventLocation.Name = "txtEventLocation";
+            txtEventLocation.Size = new Size(250, 29);
+            txtEventLocation.TabIndex = 20;
+            // 
+            // lblEventLocation
+            // 
+            lblEventLocation.AutoSize = true;
+            lblEventLocation.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            lblEventLocation.ForeColor = Color.FromArgb(105, 16, 35);
+            lblEventLocation.Location = new Point(29, 358);
+            lblEventLocation.Name = "lblEventLocation";
+            lblEventLocation.Size = new Size(123, 21);
+            lblEventLocation.TabIndex = 19;
+            lblEventLocation.Text = "EventLocation:";
+            // 
+            // txtEmailAddress
+            // 
+            txtEmailAddress.Font = new Font("Segoe UI", 12F);
+            txtEmailAddress.ForeColor = Color.FromArgb(45, 45, 45);
+            txtEmailAddress.Location = new Point(177, 149);
+            txtEmailAddress.Name = "txtEmailAddress";
+            txtEmailAddress.Size = new Size(250, 29);
+            txtEmailAddress.TabIndex = 18;
+            // 
+            // lblEmailAddress
+            // 
+            lblEmailAddress.AutoSize = true;
+            lblEmailAddress.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            lblEmailAddress.ForeColor = Color.FromArgb(105, 16, 35);
+            lblEmailAddress.Location = new Point(35, 157);
+            lblEmailAddress.Name = "lblEmailAddress";
+            lblEmailAddress.Size = new Size(117, 21);
+            lblEmailAddress.TabIndex = 17;
+            lblEmailAddress.Text = "EmailAddress:";
+            // 
+            // txtContactNumber
+            // 
+            txtContactNumber.Font = new Font("Segoe UI", 12F);
+            txtContactNumber.ForeColor = Color.FromArgb(45, 45, 45);
+            txtContactNumber.Location = new Point(177, 114);
+            txtContactNumber.Name = "txtContactNumber";
+            txtContactNumber.Size = new Size(250, 29);
+            txtContactNumber.TabIndex = 16;
+            // 
+            // lblContactNumber
+            // 
+            lblContactNumber.AutoSize = true;
+            lblContactNumber.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            lblContactNumber.ForeColor = Color.FromArgb(105, 16, 35);
+            lblContactNumber.Location = new Point(12, 122);
+            lblContactNumber.Name = "lblContactNumber";
+            lblContactNumber.Size = new Size(141, 21);
+            lblContactNumber.TabIndex = 15;
+            lblContactNumber.Text = "Contact Number:";
+            // 
+            // PersonDetails
+            // 
+            PersonDetails.AutoSize = true;
+            PersonDetails.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
+            PersonDetails.ForeColor = Color.FromArgb(105, 16, 35);
+            PersonDetails.Location = new Point(222, 38);
+            PersonDetails.Name = "PersonDetails";
+            PersonDetails.Size = new Size(178, 30);
+            PersonDetails.TabIndex = 23;
+            PersonDetails.Text = "Personal Details";
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
+            label2.ForeColor = Color.FromArgb(105, 16, 35);
+            label2.Location = new Point(234, 237);
+            label2.Name = "label2";
+            label2.Size = new Size(148, 30);
+            label2.TabIndex = 24;
+            label2.Text = "Event Details";
+            label2.Click += label2_Click;
+            // 
+            // label3
+            // 
+            label3.AutoSize = true;
+            label3.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
+            label3.ForeColor = Color.FromArgb(105, 16, 35);
+            label3.Location = new Point(677, 110);
+            label3.Name = "label3";
+            label3.Size = new Size(151, 30);
+            label3.TabIndex = 25;
+            label3.Text = "Order Details";
             // 
             // frmCustomerOrder
             // 
@@ -344,5 +482,16 @@
         private Label lblHeaderSubtitle;
         private Panel pnlOrderContainer;
         private Label label1;
+        private Label lblAdditionalInstructions;
+        private TextBox txtAdditionalInstructions;
+        private TextBox txtEventLocation;
+        private Label lblEventLocation;
+        private TextBox txtEmailAddress;
+        private Label lblEmailAddress;
+        private TextBox txtContactNumber;
+        private Label lblContactNumber;
+        private Label PersonDetails;
+        private Label label3;
+        private Label label2;
     }
 }

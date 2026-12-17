@@ -34,6 +34,7 @@
             btnExit = new Button();
             panel1 = new Panel();
             panel2 = new Panel();
+            btnTrackOrder = new Button();
             panel1.SuspendLayout();
             panel2.SuspendLayout();
             SuspendLayout();
@@ -82,7 +83,7 @@
             btnExit.FlatStyle = FlatStyle.Flat;
             btnExit.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
             btnExit.ForeColor = Color.FromArgb(105, 16, 35);
-            btnExit.Location = new Point(243, 144);
+            btnExit.Location = new Point(241, 189);
             btnExit.Name = "btnExit";
             btnExit.Size = new Size(200, 50);
             btnExit.TabIndex = 3;
@@ -104,6 +105,7 @@
             panel2.BackColor = Color.White;
             panel2.BackgroundImageLayout = ImageLayout.None;
             panel2.BorderStyle = BorderStyle.FixedSingle;
+            panel2.Controls.Add(btnTrackOrder);
             panel2.Controls.Add(btnExit);
             panel2.Controls.Add(btnAdminLogin);
             panel2.Controls.Add(btnCustomerOrder);
@@ -111,6 +113,19 @@
             panel2.Name = "panel2";
             panel2.Size = new Size(670, 270);
             panel2.TabIndex = 5;
+            // 
+            // btnTrackOrder
+            // 
+            btnTrackOrder.BackColor = Color.FromArgb(105, 16, 35);
+            btnTrackOrder.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            btnTrackOrder.ForeColor = Color.White;
+            btnTrackOrder.Location = new Point(241, 116);
+            btnTrackOrder.Name = "btnTrackOrder";
+            btnTrackOrder.Size = new Size(200, 50);
+            btnTrackOrder.TabIndex = 4;
+            btnTrackOrder.Text = "Track Order";
+            btnTrackOrder.UseVisualStyleBackColor = false;
+            btnTrackOrder.Click += btnTrackOrder_Click;
             // 
             // frmMain
             // 
@@ -138,5 +153,6 @@
         private Button btnExit;
         private Panel panel1;
         private Panel panel2;
+        private Button btnTrackOrder;
     }
 }
