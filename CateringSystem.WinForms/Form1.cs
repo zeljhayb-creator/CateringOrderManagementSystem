@@ -1,3 +1,5 @@
+using CateringDataLogic;
+
 namespace CateringSystem.WinForms
 {
     public partial class frmMain : Form
